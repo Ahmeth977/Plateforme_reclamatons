@@ -1,4 +1,3 @@
-dashboard.php
 <?php
 // etudiant/dashboard.php
 $page_title = 'Espace Étudiant - UNCHK';
@@ -366,7 +365,6 @@ require_once '../includes/header.php';
             </div>
         </div>
     </div>
-
     
     <div class="row">
         <!-- Formulaire de réclamation -->
@@ -435,7 +433,8 @@ require_once '../includes/header.php';
                                 <option value="autre"> Autre</option>
                             </select>
                         </div>
-<div class="form-group-modern">
+                        
+                        <div class="form-group-modern">
                             <label><i class="fas fa-heading"></i> Titre *</label>
                             <input type="text" name="titre" class="form-control" placeholder="Ex: Retard de bourse" required>
                         </div>
@@ -488,7 +487,7 @@ require_once '../includes/header.php';
                             <p class="text-muted">Vous n'avez aucune réclamation pour le moment.</p>
                             <small>Utilisez le formulaire ci-contre pour déposer votre première réclamation.</small>
                         </div>
-              <?php else: ?>
+                    <?php else: ?>
                         <div class="table-responsive">
                             <table class="table table-custom table-hover mb-0">
                                 <thead>
@@ -649,6 +648,7 @@ require_once '../includes/header.php';
         </div>
     </div>
 </div>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 
