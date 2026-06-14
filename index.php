@@ -1,15 +1,10 @@
 <?php
-require_once 'config/database.php';
-
-
-
-// ensuite seulement
-$stats = getDashboardStats($pdo);
 // index.php - Page d'accueil complète
 // Pas de session_start() ici car déjà dans header.php
 ob_start(); // Ajout du buffer pour éviter les problèmes d'en-tête
 
 $page_title = 'UNCHK - Plateforme de Gestion des Réclamations';
+require_once 'config/database.php';
 require_once 'includes/header.php';
 
 // Statistiques pour la page d'accueil
@@ -309,10 +304,10 @@ $dernieres_reclamations = $stmt->fetchAll();
                      onerror="this.onerror=null; this.src='https://via.placeholder.com/500x400?text=UNCHK+Campus';">
             </div>
         </div>
-    
       
     </div>
 </section>
+
 <!-- Problématique Section -->
 <section id="problematique" class="py-5 bg-light-gray">
     <div class="container">
@@ -348,10 +343,10 @@ $dernieres_reclamations = $stmt->fetchAll();
                     <p>Absence de traçabilité et de suivi des réclamations, entraînant des dossiers perdus ou non traités.</p>
                 </div>
             </div>
-            
         </div>
     </div>
 </section>
+
 <!-- Solution Section -->
 <section id="solution" class="py-5">
     <div class="container">
@@ -501,81 +496,78 @@ $dernieres_reclamations = $stmt->fetchAll();
         
         
 
-<!-- Types de réclamations -->
+<!-- Types de réclamations - Version professionnelle sans icônes -->
 <section class="py-5 bg-light-gray">
     <div class="container">
         <div class="row">
             <div class="col-md-6" data-aos="fade-right">
-                <h3>Types de réclamations pris en charge</h3>
+                <h3 class="mb-4">Types de réclamations pris en charge</h3>
                 <div class="mt-4">
-                    <div class="mb-3 p-3 bg-white rounded shadow-sm">
-                        <i class="fas fa-money-bill-wave text-warning fa-2x me-3 float-start"></i>
+                    <div class="mb-3 p-3 bg-white rounded shadow-sm border-start border-4 border-warning">
                         <div>
-                            <strong>Contestation du montant</strong>
-                            <p class="mb-0 text-muted">Si vous n'êtes pas d'accord avec le montant attribué</p>
+                            <strong class="d-block mb-1">Contestation du montant</strong>
+                            <p class="mb-0 text-muted small">Si vous n'êtes pas d'accord avec le montant attribué</p>
                         </div>
                     </div>
-                    <div class="mb-3 p-3 bg-white rounded shadow-sm">
-                        <i class="fas fa-clock text-danger fa-2x me-3 float-start"></i>
+                    <div class="mb-3 p-3 bg-white rounded shadow-sm border-start border-4 border-danger">
                         <div>
-                            <strong>Retard de paiement</strong>
-                            <p class="mb-0 text-muted">Signalement des retards de versement</p>
+                            <strong class="d-block mb-1">Retard de paiement</strong>
+                            <p class="mb-0 text-muted small">Signalement des retards de versement</p>
                         </div>
                     </div>
-                    <div class="mb-3 p-3 bg-white rounded shadow-sm">
-                        <i class="fas fa-file-alt text-info fa-2x me-3 float-start"></i>
+                    <div class="mb-3 p-3 bg-white rounded shadow-sm border-start border-4 border-info">
                         <div>
-                            <strong>Erreur administrative</strong>
-                            <p class="mb-0 text-muted">Correction des informations erronées</p>
+                            <strong class="d-block mb-1">Erreur administrative</strong>
+                            <p class="mb-0 text-muted small">Correction des informations erronées</p>
                         </div>
                     </div>
-                    <div class="mb-3 p-3 bg-white rounded shadow-sm">
-                        <i class="fas fa-question-circle text-primary fa-2x me-3 float-start"></i>
+                    <div class="mb-3 p-3 bg-white rounded shadow-sm border-start border-4 border-secondary">
                         <div>
-                            <strong>Autre réclamation</strong>
-                            <p class="mb-0 text-muted">Tout autre sujet n'ayant pas de catégorie spécifique</p>
+                            <strong class="d-block mb-1">Autre réclamation</strong>
+                            <p class="mb-0 text-muted small">Tout autre sujet n'ayant pas de catégorie spécifique</p>
                         </div>
                     </div>
                 </div>
             </div>
+            
             <div class="col-md-6" data-aos="fade-left">
                 <div class="card bg-white shadow-lg border-0">
                     <div class="card-body p-4">
-                        <h5 class="card-title text-center mb-4">Avantages de la plateforme</h5>
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>Zéro déplacement</span>
-                                <span>100%</span>
+                        <h5 class="card-title text-center mb-4 fw-bold">Avantages de la plateforme</h5>
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fw-medium">Zéro déplacement</span>
+                                <span class="text-success fw-bold">100%</span>
                             </div>
-                            <div class="progress">
-                                <div class="progress-bar bg-success" style="width: 100%">100%</div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-success" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fw-medium">Gain de temps</span>
+                                <span class="text-info fw-bold">100%</span>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-info" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fw-medium">Traçabilité totale</span>
+                                <span class="text-warning fw-bold">100%</span>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-warning" style="width: 100%"></div>
                             </div>
                         </div>
                         <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>Gain de temps</span>
-                                <span>100%</span>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="fw-medium">Sécurité des données</span>
+                                <span class="text-danger fw-bold">100%</span>
                             </div>
-                            <div class="progress">
-                                <div class="progress-bar bg-info" style="width: 100%">100%</div>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>Traçabilité totale</span>
-                                <span>100%</span>
-                            </div>
-                            <div class="progress">
-                                <div class="progress-bar bg-warning" style="width: 100%">100%</div>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>Sécurité des données</span>
-                                <span>100%</span>
-                            </div>
-                            <div class="progress">
-                                <div class="progress-bar bg-danger" style="width: 100%">100%</div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-danger" style="width: 100%"></div>
                             </div>
                         </div>
                     </div>
@@ -585,6 +577,49 @@ $dernieres_reclamations = $stmt->fetchAll();
     </div>
 </section>
 
+<style>
+    /* Styles professionnels supplémentaires */
+    .bg-light-gray {
+        background-color: #f8f9fa;
+    }
+    
+    .border-warning {
+        border-left-color: #ffc107 !important;
+    }
+    
+    .border-danger {
+        border-left-color: #dc3545 !important;
+    }
+    
+    .border-info {
+        border-left-color: #0dcaf0 !important;
+    }
+    
+    .border-secondary {
+        border-left-color: #6c757d !important;
+    }
+    
+    .shadow-sm {
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+    
+    .progress {
+        background-color: #e9ecef;
+        border-radius: 10px;
+    }
+    
+    .fw-medium {
+        font-weight: 500;
+    }
+    
+    .card {
+        border-radius: 12px;
+    }
+    
+    .small {
+        font-size: 0.85rem;
+    }
+</style>
 <!-- CTA Section -->
 <section class="py-5" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white;">
     <div class="container text-center" data-aos="zoom-in">
