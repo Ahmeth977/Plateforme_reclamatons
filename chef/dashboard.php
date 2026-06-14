@@ -1,4 +1,3 @@
-dashboard.php
 <?php
 // chef/dashboard.php - Dashboard pour le Chef de division
 $page_title = 'Administration - Gestion des Réclamations';
@@ -242,7 +241,7 @@ require_once '../includes/header.php';
     /* Animation */
     @keyframes fadeInUp {
         from {
-            opacity: 0;opacity: 0;
+            opacity: 0;
             transform: translateY(30px);
         }
         to {
